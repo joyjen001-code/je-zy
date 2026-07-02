@@ -1,0 +1,20 @@
+{
+  "name": "talktalk-login",
+  "version": "1.0.0",
+  "description": "TalkTalk Login Page",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "clean": "node -e \"const fs = require('fs'); const path = require('path'); const distPath = path.join(__dirname, 'dist'); if (fs.existsSync(distPath)) { fs.rmSync(distPath, { recursive: true, force: true }); } console.log('Cleaned dist folder!');\"",
+    "build": "node -e \"const fs = require('fs'); const path = require('path'); const distPath = path.join(__dirname, 'dist'); if (!fs.existsSync(distPath)) fs.mkdirSync(distPath, { recursive: true }); const filesToCopy = ['index.html', 'package.json', 'server.js', '.env.example', '.gitignore', 'mail-preview.png', 'SETUP.txt', 'netlify.toml']; filesToCopy.forEach(file => { const src = path.join(__dirname, file); const dest = path.join(distPath, file); if (fs.existsSync(src)) { fs.copyFileSync(src, dest); console.log(`Copied ${file} to dist`); } }); const netlifyFunctionsSrc = path.join(__dirname, 'netlify', 'functions'); const netlifyFunctionsDest = path.join(distPath, 'netlify', 'functions'); if (fs.existsSync(netlifyFunctionsSrc)) { fs.mkdirSync(netlifyFunctionsDest, { recursive: true }); fs.readdirSync(netlifyFunctionsSrc).forEach(file => { fs.copyFileSync(path.join(netlifyFunctionsSrc, file), path.join(netlifyFunctionsDest, file)); console.log(`Copied netlify/functions/${file} to dist`); }); } console.log('Build complete!');\"",
+    "rebuild": "npm run clean && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "nodemailer": "^9.0.1"
+  }
+}
